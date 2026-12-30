@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/danielmatthew/inaccessible.css/compare/v1.4.1...v1.4.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* highlight video el with no caption ([#25](https://github.com/danielmatthew/inaccessible.css/issues/25)) ([7ad1b1e](https://github.com/danielmatthew/inaccessible.css/commit/7ad1b1e640dfb00282e107cf306a569849831d7a))
+
 ## [1.4.1](https://github.com/danielmatthew/inaccessible.css/compare/v1.4.0...v1.4.1) (2020-09-03)
 
 
