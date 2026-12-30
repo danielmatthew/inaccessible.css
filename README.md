@@ -10,6 +10,8 @@ A drop-in stylesheet that highlights inaccessible markup while you develop. Prob
 
 Where the browser allows it, a short label also explains the problem, for example "Label not linked to a control". Images, form fields, frames and video can't show these labels, so they only get an outline.
 
+[See it in action](https://inaccessible-css.netlify.app/).
+
 It's a quick visual check, not a replacement for an automated audit (such as axe) or testing with real assistive technology. Some checks can't be done in CSS, such as checking that a `<label for>` points at an element that exists.
 
 ## Usage
@@ -92,9 +94,10 @@ Several checks use `:has()`, which is supported by all major browsers released s
 ```sh
 npm install
 npm start   # rebuild dist/inaccessible.css on change
-npm test    # build, then check every example in demo/ in Chromium
+npm test    # build, then check every example in demo/ and docs/ in Chromium
+npm run build:site   # assemble the docs site in _site/, as Netlify does
 ```
 
-The pages in `demo/` are both the demo and the test fixtures. Each example has a `data-expect="error|warning|none"` attribute, and the tests fail if any element is highlighted differently. If you add a check, add passing and failing examples there.
+The pages in `demo/` are both the demo and the test fixtures. Each example has a `data-expect="error|warning|none"` attribute, and the tests fail if any element is highlighted differently. If you add a check, add passing and failing examples there, and list it in the tables above and in `docs/index.html`.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), which semantic-release uses to version and publish from `main`.
