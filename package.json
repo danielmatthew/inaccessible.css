@@ -13,6 +13,7 @@
     "build": "npm run build:css && npm run build:min",
     "build:css": "sass src/scss/inaccessible.scss dist/inaccessible.css --no-source-map",
     "build:min": "sass src/scss/inaccessible.scss dist/inaccessible.min.css --style compressed --no-source-map",
+    "build:site": "npm run build && rm -rf _site && mkdir _site && cp -r docs/. dist demo _site/",
     "start": "sass --watch src/scss/inaccessible.scss dist/inaccessible.css --no-source-map",
     "test": "npm run build && playwright test",
     "prepack": "npm run build",

@@ -2,9 +2,10 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const demo = path.join(__dirname, '..', 'demo');
-const pages = fs.readdirSync(demo).filter((file) => file.endsWith('.html'));
-const url = (file) => `file://${path.join(demo, file)}`;
+const root = path.join(__dirname, '..');
+const pages = ['demo', 'docs'].flatMap((dir) =>
+  fs.readdirSync(path.join(root, dir)).filter((file) => file.endsWith('.html')).map((file) => `${dir}/${file}`));
+const url = (file) => `file://${path.join(root, file)}`;
 
 // Runs in the page: what each element should show and what it does show.
 function inspect() {
@@ -41,14 +42,14 @@ for (const file of pages) {
 }
 
 test('outline resets on the page do not hide highlights', async ({ page }) => {
-  await page.goto(url('index.html'));
+  await page.goto(url('demo/index.html'));
   await page.addStyleTag({ content: '*, *:focus { outline: 0; outline-offset: 0; }' });
   const outline = await page.$eval('img:not([alt])', (el) => getComputedStyle(el).outlineStyle);
   expect(outline).toBe('solid');
 });
 
 test('colours, width and messages can be customised with CSS variables', async ({ page }) => {
-  await page.goto(url('index.html'));
+  await page.goto(url('demo/index.html'));
   await page.addStyleTag({
     content: ':root { --inaccessible-error: rgb(0, 0, 255); --inaccessible-width: 5px; --inaccessible-message-display: none; }',
   });
@@ -61,4 +62,17 @@ test('colours, width and messages can be customised with CSS variables', async (
 
   const display = await page.$eval('button:empty', (el) => getComputedStyle(el, '::after').display);
   expect(display).toBe('none');
+});
+
+test('the docs page can turn the stylesheet off and on', async ({ page }) => {
+  await page.goto(url('docs/index.html'));
+  const outline = () => page.$eval('#example img', (el) => getComputedStyle(el).outlineStyle);
+  const toggle = page.getByRole('switch', { name: 'Use inaccessible.css' });
+
+  // Browsers can re-apply the stylesheet asynchronously, so poll.
+  await expect.poll(outline).toBe('solid');
+  await toggle.uncheck();
+  await expect.poll(outline).toBe('none');
+  await toggle.check();
+  await expect.poll(outline).toBe('solid');
 });
