@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inaccessible.css: highlight inaccessible markup</title>
+  <meta name="description" content="A drop-in stylesheet that outlines inaccessible markup in red and orange while you develop.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' fill='%23fff' stroke='%23d00000' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="docs.css">
+  <!-- The real thing. It covers this whole page, not just the example. -->
+  <link rel="stylesheet" href="../dist/inaccessible.css" id="inaccessible">
+</head>
+<body>
+<header class="intro">
+  <h1>inaccessible.css</h1>
+  <p class="lead">A drop-in stylesheet that outlines inaccessible markup while you develop. Errors are red. Likely problems are orange.</p>
+  <nav aria-label="Page">
+    <a href="#demo">Demo</a>
+    <a href="#install">Install</a>
+    <a href="#checks">Checks</a>
+    <a href="#customise">Customise</a>
+    <a href="https://github.com/danielmatthew/inaccessible.css">GitHub</a>
+    <a href="https://www.npmjs.com/package/inaccessible.css">npm</a>
+  </nav>
+</header>
+
+<main>
+  <section id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">See it work</h2>
+    <p>This shop page looks fine, but has seven problems. Turn the stylesheet off to see what a visual check would miss.</p>
+
+    <p class="switch" id="switch" hidden>
+      <input type="checkbox" role="switch" id="toggle" checked>
+      <label for="toggle">Use inaccessible.css</label>
+    </p>
+
+    <!-- Deliberately broken, so it is inert: nobody has to tab or listen
+         through it. The table below describes everything it shows. -->
+    <div class="shop" id="example" inert>
+      <div class="shop-bar">
+        <strong>Fern &amp; Pot</strong>
+        <span class="shop-nav">
+          <a href="#demo">Plants</a>
+          <a data-expect="warning" data-message="Link has no href">Sale</a>
+        </span>
+      </div>
+      <div class="shop-body">
+        <img width="240" height="240" data-expect="error" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%23e4ebe2'/%3E%3Cg fill='none' stroke='%232f5d3a' stroke-width='5'%3E%3Cpath d='M120 160V60M120 150Q80 130 62 84M120 150Q160 130 178 84'/%3E%3C/g%3E%3Cg fill='%233f7a4d'%3E%3Cellipse cx='120' cy='58' rx='17' ry='36'/%3E%3Cellipse cx='64' cy='88' rx='15' ry='34' transform='rotate(-32 64 88)'/%3E%3Cellipse cx='176' cy='88' rx='15' ry='34' transform='rotate(32 176 88)'/%3E%3C/g%3E%3Cpath d='M78 156h84l-10 58H88z' fill='%23b5674a'/%3E%3Cpath d='M72 148h96v16H72z' fill='%239c543a'/%3E%3C/svg%3E">
+        <div class="shop-detail">
+          <p class="shop-name">Rubber plant <button type="button" class="shop-save" data-expect="error" data-message="Button has no text"></button></p>
+          <p>Happy in a bright room. Water weekly.</p>
+          <table data-expect="warning">
+            <tr><td>Small</td><td>£12</td></tr>
+            <tr><td>Large</td><td>£30</td></tr>
+          </table>
+          <div class="shop-buy" onclick="void 0" data-expect="warning">Add to basket</div>
+          <div class="shop-field">
+            <label data-expect="error" data-message="Label not linked to a control">Email me when it’s cheaper</label>
+            <input type="email" placeholder="you@example.com" data-expect="error">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="found-title">What it found</h3>
+    <div class="scroll" role="region" aria-labelledby="found-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Element</th><th scope="col">Level</th><th scope="col">Problem</th><th scope="col">Fix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">“Sale” link</th><td>Warning</td><td>It has no <code>href</code>, so a keyboard can’t reach it</td><td>Add an <code>href</code>, or use a <code>&lt;button&gt;</code></td></tr>
+          <tr><th scope="row">Plant photo</th><td>Error</td><td>It has no <code>alt</code>, so a screen reader may read out the file name</td><td><code>alt="Rubber plant in a clay pot"</code></td></tr>
+          <tr><th scope="row">Heart button</th><td>Error</td><td>The icon is a CSS background, so the button has no name</td><td><code>aria-label="Save rubber plant"</code></td></tr>
+          <tr><th scope="row">Price table</th><td>Warning</td><td>It has no header cells</td><td>Use <code>&lt;th scope="row"&gt;</code> for the sizes</td></tr>
+          <tr><th scope="row">“Add to basket”</th><td>Warning</td><td>It’s a <code>&lt;div&gt;</code> with a click handler, so it only works with a mouse</td><td>Use a <code>&lt;button&gt;</code></td></tr>
+          <tr><th scope="row">Email label</th><td>Error</td><td>It isn’t linked to the field</td><td>Add <code>for="email"</code></td></tr>
+          <tr><th scope="row">Email field</th><td>Error</td><td>It has no label. A placeholder doesn’t count</td><td>Add <code>id="email"</code> to match the label</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The <a href="../demo/index.html">full set of examples</a> has passing and failing markup for every check. The test suite runs against it.</p>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install</h2>
+    <p>Add it after your own styles, during development only. Don’t ship it to production.</p>
+    <h3>From a CDN</h3>
+    <pre tabindex="0" role="region" aria-label="CDN code"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/inaccessible.css/dist/inaccessible.min.css"&gt;</code></pre>
+    <h3>From npm</h3>
+    <pre tabindex="0" role="region" aria-label="npm code"><code>npm install --save-dev inaccessible.css</code></pre>
+    <p>Then link to <code>node_modules/inaccessible.css/dist/inaccessible.css</code>, or load the Sass:</p>
+    <pre tabindex="0" role="region" aria-label="Sass code"><code>@use 'inaccessible.css/src/scss/inaccessible';</code></pre>
+  </section>
+
+  <section id="checks" aria-labelledby="checks-title">
+    <h2 id="checks-title">What it checks</h2>
+    <h3 id="errors-title">Errors</h3>
+    <p>Markup that fails <abbr title="Web Content Accessibility Guidelines">WCAG</abbr>.</p>
+    <div class="scroll" role="region" aria-labelledby="errors-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Check</th><th scope="col">WCAG</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;html&gt;</code> with a missing or empty <code>lang</code></td><td>3.1.1</td></tr>
+          <tr><td>Missing or empty <code>&lt;title&gt;</code></td><td>2.4.2</td></tr>
+          <tr><td>Viewport <code>&lt;meta&gt;</code> that stops people zooming in</td><td>1.4.4</td></tr>
+          <tr><td><code>&lt;meta http-equiv="refresh"&gt;</code> with a delay</td><td>2.2.1</td></tr>
+          <tr><td><code>&lt;img&gt;</code> without <code>alt</code>, or an image button or <code>role="img"</code> without a name</td><td>1.1.1</td></tr>
+          <tr><td><code>&lt;iframe&gt;</code> without a <code>title</code></td><td>4.1.2</td></tr>
+          <tr><td><code>&lt;video&gt;</code> without captions or subtitles</td><td>1.2.2</td></tr>
+          <tr><td>Audio, or video that isn’t muted, that plays automatically</td><td>1.4.2</td></tr>
+          <tr><td><code>&lt;marquee&gt;</code> and <code>&lt;blink&gt;</code></td><td>2.2.2</td></tr>
+          <tr><td><code>&lt;label&gt;</code> that isn’t linked to a control</td><td>1.3.1</td></tr>
+          <tr><td>Form control without a label</td><td>4.1.2</td></tr>
+          <tr><td>Empty links, buttons and headings</td><td>2.4.4, 2.4.6, 4.1.2</td></tr>
+          <tr><td>Positive <code>tabindex</code></td><td>2.4.3</td></tr>
+          <tr><td>Focusable content inside <code>aria-hidden="true"</code></td><td>4.1.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="warnings-title">Warnings</h3>
+    <p>Usually a problem, but might be fine in context.</p>
+    <div class="scroll" role="region" aria-labelledby="warnings-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Check</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Link with no <code>href</code>, or with <code>#</code> or <code>javascript:</code></td><td>Probably should be a <code>&lt;button&gt;</code></td></tr>
+          <tr><td>Muted video that plays automatically without <code>controls</code></td><td>People can’t pause it</td></tr>
+          <tr><td><code>&lt;table&gt;</code> without any <code>&lt;th&gt;</code></td><td>Data tables need headers</td></tr>
+          <tr><td><code>&lt;fieldset&gt;</code> without a <code>&lt;legend&gt;</code></td><td>The group has no name</td></tr>
+          <tr><td>Anything other than <code>&lt;li&gt;</code> inside a list</td><td>Invalid list structure</td></tr>
+          <tr><td><code>accesskey</code></td><td>Clashes with assistive technology shortcuts</td></tr>
+          <tr><td><code>autofocus</code></td><td>Can disorient screen reader and magnifier users</td></tr>
+          <tr><td>Inline <code>onclick</code> on an element that isn’t interactive</td><td>Probably can’t be used with a keyboard</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What it can’t check</h3>
+    <p>CSS can only see markup. It can’t tell whether <code>alt</code> text is any good, or whether a <code>&lt;label for&gt;</code> points at a real element. Images, form fields, frames and video get an outline but no text label, because browsers don’t draw <code>::after</code> on them.</p>
+    <p>Use it as a quick visual check alongside an automated audit, such as <a href="https://github.com/dequelabs/axe-core">axe</a>, and testing with real assistive technology.</p>
+    <p>Several checks use <code>:has()</code>, which all major browsers have supported since December 2023.</p>
+  </section>
+
+  <section id="customise" aria-labelledby="customise-title">
+    <h2 id="customise-title">Customise</h2>
+    <p>Every setting is a CSS custom property, so you don’t need Sass to change it.</p>
+    <pre tabindex="0" role="region" aria-label="Custom properties code"><code>:root {
+  --inaccessible-error: magenta;
+  --inaccessible-warning: gold;
+  --inaccessible-width: 4px;
+  --inaccessible-offset: 1px;
+  --inaccessible-message-display: none; /* hide the text labels */
+}</code></pre>
+    <h3>Add your own checks</h3>
+    <p>The Sass mixin takes a level, <code>error</code> or <code>warning</code>, and an optional message.</p>
+    <pre tabindex="0" role="region" aria-label="Custom check code"><code>@use 'inaccessible.css/src/scss/inaccessible' as a11y;
+
+.legacy-widget:not([role]) {
+  @include a11y.inaccessible(warning, 'Widget has no role');
+}</code></pre>
+  </section>
+</main>
+
+<script>
+  const stylesheet = document.getElementById('inaccessible');
+  const toggle = document.getElementById('toggle');
+  // Browsers can restore the checkbox on reload, so read it rather than assume.
+  const update = () => { stylesheet.disabled = !toggle.checked; };
+  toggle.addEventListener('change', update);
+  update();
+  document.getElementById('switch').hidden = false;
+</script>
+</body>
+</html>

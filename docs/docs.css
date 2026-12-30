@@ -1,0 +1,62 @@
+/* The page is monochrome so that the only red and orange on it come from
+   inaccessible.css. */
+:root { --ink: #16181a; --soft: #565c62; --line: #d5d9dd; --tint: #f3f5f6; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+
+.intro, main { max-width: 56rem; margin-inline: auto; padding-inline: 1.25rem; }
+.intro { padding-block: 3.5rem 0; }
+main { padding-bottom: 5rem; }
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0; font: 700 clamp(2rem, 8vw, 4rem)/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: -0.05em; }
+h2 { margin: 4rem 0 0.75rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+h3 { margin: 2.25rem 0 0.5rem; font-size: 1.15rem; }
+p { max-width: 42rem; margin: 0 0 1rem; }
+.lead { margin-block: 1rem 1.5rem; font-size: 1.3rem; line-height: 1.45; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #1257d6; outline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+p code { overflow-wrap: anywhere; }
+pre { margin: 0 0 1rem; padding: 1rem 1.15rem; overflow-x: auto; background: var(--tint); line-height: 1.5; }
+
+.scroll { overflow-x: auto; }
+main table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.scroll th, .scroll td { padding: 0.6rem 1.25rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.scroll thead th { color: var(--soft); font-weight: 500; }
+.scroll + p { margin-top: 1.25rem; }
+#demo .scroll table { min-width: 46rem; }
+
+.switch { display: flex; align-items: center; gap: 0.7rem; margin-block: 1.5rem 1rem; font-weight: 600; }
+.switch[hidden] { display: none; }
+.switch input { appearance: none; flex: none; width: 3rem; height: 1.7rem; margin: 0; border: 2px solid var(--ink); border-radius: 1rem; background: #fff; cursor: pointer; }
+.switch input::before { content: ""; display: block; width: 1.1rem; height: 1.1rem; margin: 0.18rem; border-radius: 50%; background: var(--ink); }
+.switch input:checked { background: var(--ink); }
+.switch input:checked::before { margin-inline-start: auto; background: #fff; }
+.switch label { cursor: pointer; }
+@media (forced-colors: active) {
+  .switch input { appearance: auto; width: 1.3rem; height: 1.3rem; }
+  .switch input::before { content: none; }
+}
+
+/* The example shop */
+.shop { border: 1px solid var(--line); }
+.shop-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
+.shop-nav { display: flex; gap: 1.5rem; }
+.shop-nav a { text-decoration: none; }
+.shop-body { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.5rem; }
+.shop-body img { flex: none; max-width: 100%; }
+.shop-detail { flex: 1 1 18rem; min-width: 0; }
+.shop-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; font-size: 1.4rem; font-weight: 700; }
+.shop-save { min-width: 2.25rem; height: 2.25rem; padding: 0 0 0 2rem; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181a' stroke-width='2'%3E%3Cpath d='M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'/%3E%3C/svg%3E") 0.35rem center / 1.5rem no-repeat; }
+.shop-detail table { width: auto; margin-block: 1rem; }
+.shop-detail td { padding: 0.25rem 1.5rem 0.25rem 0; }
+.shop-buy { width: fit-content; padding: 0.6rem 1.25rem; background: #2f5d3a; color: #fff; font-weight: 600; }
+.shop-field { display: grid; justify-items: start; gap: 1rem; margin-top: 1.5rem; }
+.shop-field input { width: 100%; max-width: 18rem; padding: 0.5rem 0.65rem; border: 1px solid #757b81; font: inherit; }
